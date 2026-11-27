@@ -1,0 +1,49 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Cache de testes
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configurações locais do VS Code
+.vscode/
+
+# Arquivos de dados
+data/input/*
+data/processed/*
+data/output/*
+
+# Preservar a estrutura das pastas de dados
+!data/input/.gitkeep
+!data/processed/.gitkeep
+!data/output/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Arquivos de distribuição
+build/
+dist/
+*.spec
+*.egg-info/
+
+# Arquivos temporários do Excel
+~$*.xlsx
+
+# Arquivos do Windows
+Thumbs.db
+Desktop.ini
