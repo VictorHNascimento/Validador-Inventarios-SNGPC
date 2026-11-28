@@ -1,5 +1,6 @@
 from src.pdf_reader import extrair_inventario_sngpc
 from src.excel_reader import extrair_inventario_sistema
+from src.data_processor import processar_inventarios
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
 
     try:
 
+        # Importação dos inventários
         df_sngpc, df_descartadas = extrair_inventario_sngpc(
             caminho_pdf
         )
@@ -26,26 +28,63 @@ def main():
             caminho_excel
         )
 
-        print("\nINVENTÁRIO SNGPC")
+        print("\nINVENTÁRIOS IMPORTADOS")
         print("-" * 50)
 
-        print(f"Registros: {len(df_sngpc)}")
-        print(f"Registros MS distintos: {df_sngpc['REGISTRO'].nunique()}")
-        print(f"Quantidade total: {df_sngpc['QTD'].sum()}")
-        print(f"Linhas descartadas: {len(df_descartadas)}")
+        print(f"Registros Sistema: {len(df_sistema)}")
+        print(f"Registros SNGPC: {len(df_sngpc)}")
+        print(f"Linhas descartadas do PDF: {len(df_descartadas)}")
+
+        # Processamento dos inventários
+        df_sistema_agrupado, df_sngpc_agrupado = (
+            processar_inventarios(
+                df_sistema,
+                df_sngpc
+            )
+        )
 
         print("\nINVENTÁRIO DO SISTEMA")
         print("-" * 50)
 
-        print(f"Registros: {len(df_sistema)}")
-        print(f"Registros MS distintos: {df_sistema['Registro MS'].nunique()}")
-        print(f"Quantidade total: {df_sistema['Quantidade'].sum()}")
+        print(
+            f"Registros MS distintos: "
+            f"{len(df_sistema_agrupado)}"
+        )
 
-        print("\nInventários importados com sucesso!")
+        print(
+            f"Quantidade total: "
+            f"{df_sistema_agrupado['quantidade_sistema'].sum()}"
+        )
+
+        print(
+            f"Registros com múltiplos códigos: "
+            f"{df_sistema_agrupado['multiplos_codigos'].sum()}"
+        )
+
+        print(
+            f"Registros com múltiplas descrições: "
+            f"{df_sistema_agrupado['multiplas_descricoes'].sum()}"
+        )
+
+        print("\nINVENTÁRIO SNGPC")
+        print("-" * 50)
+
+        print(
+            f"Registros MS distintos: "
+            f"{len(df_sngpc_agrupado)}"
+        )
+
+        print(
+            f"Quantidade total: "
+            f"{df_sngpc_agrupado['quantidade_sngpc'].sum()}"
+        )
+
+        print("\nInventários processados com sucesso!")
+        print("Dados preparados para comparação.")
 
     except Exception as erro:
 
-        print(f"\nErro durante a importação: {erro}")
+        print(f"\nErro durante o processamento: {erro}")
 
 
 if __name__ == "__main__":
