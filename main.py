@@ -1,6 +1,7 @@
 from src.pdf_reader import extrair_inventario_sngpc
 from src.excel_reader import extrair_inventario_sistema
 from src.data_processor import processar_inventarios
+from src.comparator import comparar_inventarios
 
 
 def main():
@@ -79,8 +80,69 @@ def main():
             f"{df_sngpc_agrupado['quantidade_sngpc'].sum()}"
         )
 
-        print("\nInventários processados com sucesso!")
-        print("Dados preparados para comparação.")
+                # Comparação dos inventários
+        df_comparacao, df_divergencias, resumo = (
+            comparar_inventarios(
+                df_sistema_agrupado,
+                df_sngpc_agrupado
+            )
+        )
+
+        print("\nRESULTADO DA COMPARAÇÃO")
+        print("-" * 50)
+
+        print(
+            f"Medicamentos comparados: "
+            f"{resumo['total_medicamentos']}"
+        )
+
+        print(
+            f"Medicamentos sem divergência: "
+            f"{resumo['total_sem_divergencia']}"
+        )
+
+        print(
+            f"Medicamentos com divergência: "
+            f"{resumo['total_divergentes']}"
+        )
+
+        print(
+            f"Percentual de divergência: "
+            f"{resumo['percentual_divergencia']:.2f}%"
+        )
+
+        print(
+            f"Percentual de concordância: "
+            f"{resumo['percentual_concordancia']:.2f}%"
+        )
+
+        print(
+            f"Diferença líquida: "
+            f"{resumo['diferenca_liquida']}"
+        )
+
+        print(
+            f"Diferença absoluta: "
+            f"{resumo['diferenca_absoluta']}"
+        )
+
+        print(
+            f"Medicamentos exclusivos sem divergência: "
+            f"{resumo['exclusivos_sem_divergencia']}"
+        )
+
+        print("\nCLASSIFICAÇÃO DOS MEDICAMENTOS")
+        print("-" * 50)
+
+        classificacoes = (
+            df_comparacao["classificacao"]
+            .value_counts()
+        )
+
+        for classificacao, total in classificacoes.items():
+            print(f"{classificacao}: {total}")
+
+        print("\nComparação realizada com sucesso!")
 
     except Exception as erro:
 
