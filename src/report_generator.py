@@ -7,7 +7,7 @@ import pandas as pd
 import math
 import os
 
-from tempfile import TemporaryDirectory
+from uuid import uuid4
 from openpyxl import load_workbook
 from openpyxl.styles import (
     Font,
@@ -1597,53 +1597,41 @@ def gerar_relatorio(
     # Valida os dados antes da exportação
     validar_dados_relatorio(dados_relatorio)
 
+    caminho_temporario = None
+
     try:
 
-        # Cria um diretório temporário
-        with TemporaryDirectory(
-            prefix="sngpc_",
-            dir=caminho_destino.parent
-        ) as pasta_temporaria:
+        # Reserva um arquivo diretamente na pasta de destino.
+        # A criação exclusiva evita sobrescrever outro arquivo.
+        candidato = caminho_destino.parent / f"sngpc_{uuid4().hex}.xlsx"
 
-            caminho_temporario = (
-                Path(pasta_temporaria)
-                / NOME_RELATORIO
-            )
+        with candidato.open("xb"):
+            caminho_temporario = candidato
 
-            # Exporta os dados
-            exportar_relatorio_excel(
-                dados_relatorio,
-                caminho_temporario
-            )
+        # Exporta para o arquivo reservado
+        exportar_relatorio_excel(
+            dados_relatorio,
+            caminho_temporario,
+            sobrescrever=True
+        )
 
-            # Aplica a formatação
-            formatar_relatorio_excel(
-                caminho_temporario,
-                dados_relatorio
-            )
+        # Aplica a formatação
+        formatar_relatorio_excel(
+            caminho_temporario,
+            dados_relatorio
+        )
 
-            # Valida o Excel gerado
-            validar_relatorio_excel(
-                caminho_temporario,
-                dados_relatorio
-            )
+        # Valida o Excel antes de disponibilizá-lo
+        validar_relatorio_excel(
+            caminho_temporario,
+            dados_relatorio
+        )
 
-            # Publica o arquivo definitivo
-            if sobrescrever:
-
-                os.replace(
-                    caminho_temporario,
-                    caminho_destino
-                )
-
-            else:
-
-                # Cria o destino sem substituir
-                # um arquivo existente
-                os.link(
-                    caminho_temporario,
-                    caminho_destino
-                )
+        # Publica o arquivo definitivo
+        if sobrescrever:
+            os.replace(caminho_temporario, caminho_destino)
+        else:
+            os.link(caminho_temporario, caminho_destino)
 
     except PermissionError as erro:
 
@@ -1652,5 +1640,10 @@ def gerar_relatorio(
             "Verifique se o arquivo está aberto no Excel "
             "ou se você possui permissão de gravação."
         ) from erro
+
+    finally:
+
+        if caminho_temporario is not None:
+            caminho_temporario.unlink(missing_ok=True)
 
     return caminho_destino

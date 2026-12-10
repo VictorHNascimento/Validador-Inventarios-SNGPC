@@ -1,49 +1,84 @@
+# ==========================================
 # Ambiente virtual
+# ==========================================
+
 .venv/
 venv/
 
-# Cache do Python
+# ==========================================
+# Python
+# ==========================================
+
 __pycache__/
 *.py[cod]
+*.egg-info/
 
+# ==========================================
 # Jupyter Notebook
+# ==========================================
+
 .ipynb_checkpoints/
 
-# Cache de testes
+# ==========================================
+# Testes automatizados
+# ==========================================
+
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 
+# ==========================================
 # Configurações locais do VS Code
+# ==========================================
+
 .vscode/
 
+# ==========================================
 # Arquivos de dados
-data/input/*
-data/processed/*
-data/output/*
+# ==========================================
+
+/data/input/*
+/data/processed/*
+/data/output/*
 
 # Preservar a estrutura das pastas de dados
-!data/input/.gitkeep
-!data/processed/.gitkeep
-!data/output/.gitkeep
+!/data/input/.gitkeep
+!/data/processed/.gitkeep
+!/data/output/.gitkeep
 
+# ==========================================
 # Logs
+# ==========================================
+
 logs/
 *.log
+*.log.*
 
+# ==========================================
 # Variáveis de ambiente
+# ==========================================
+
 .env
 .env.*
 
+# ==========================================
 # Arquivos de distribuição
+# ==========================================
+
 build/
 dist/
-*.spec
-*.egg-info/
 
+# ==========================================
 # Arquivos temporários do Excel
-~$*.xlsx
+# ==========================================
 
+~$*.xlsx
+.sngpc_*.xlsx
+
+# ==========================================
 # Arquivos do Windows
+# ==========================================
+
 Thumbs.db
 Desktop.ini
