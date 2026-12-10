@@ -40,19 +40,62 @@ def validar_arquivo_excel(caminho_excel):
 
     return caminho_excel
 
-# Leitura do Inventario
-def ler_registros(caminho_excel):
-    """Realiza a leitura do inventário do Sistema."""
+def identificar_cabecalho(caminho_excel):
+    """Identifica automaticamente a linha do cabeçalho."""
 
-    df = pd.read_excel(
+    df_previa = pd.read_excel(
         caminho_excel,
         sheet_name=0,
-        header=0,
+        header=None,
+        nrows=20,
         dtype=str
     )
 
+    colunas_obrigatorias = set(
+        COLUNAS_OBRIGATORIAS
+    )
+
+    for indice, linha in df_previa.iterrows():
+
+        valores_linha = {
+            str(valor).strip()
+            for valor in linha.dropna()
+        }
+
+        if colunas_obrigatorias.issubset(
+            valores_linha
+        ):
+
+            return int(indice)
+
+    raise ValueError(
+        "Não foi possível identificar o cabeçalho "
+        "do inventário Sistema nas primeiras 20 linhas. "
+        "Verifique se o arquivo possui todas as "
+        "colunas obrigatórias."
+    )
+
+# Leitura do Inventario
+def ler_registros(caminho_excel):
+    """Realiza a leitura dos registros do inventário Sistema."""
+
+    # Identifica a linha do cabeçalho
+    linha_cabecalho = identificar_cabecalho(
+        caminho_excel
+    )
+
+    # Realiza a leitura do inventário
+    df = pd.read_excel(
+        caminho_excel,
+        sheet_name=0,
+        header=linha_cabecalho,
+        dtype=str
+    )
+
+    # Padroniza os nomes das colunas
     df.columns = df.columns.str.strip()
 
+    # Verifica as colunas obrigatórias
     colunas_ausentes = [
         coluna
         for coluna in COLUNAS_OBRIGATORIAS
@@ -60,14 +103,23 @@ def ler_registros(caminho_excel):
     ]
 
     if colunas_ausentes:
+
         raise ValueError(
-            "Colunas obrigatórias não encontradas: "
-            + ", ".join(colunas_ausentes)
+            f"Colunas obrigatórias ausentes: "
+            f"{', '.join(colunas_ausentes)}"
         )
 
+    # Mantém somente as colunas do inventário
+    df = df[COLUNAS_OBRIGATORIAS].copy()
+
+    # Remove linhas completamente vazias
+    df = df.dropna(how="all").reset_index(drop=True)
+
+    # Verifica se existem registros
     if df.empty:
+
         raise ValueError(
-            "O inventário do Sistema está vazio."
+            "O inventário Sistema não possui registros."
         )
 
     return df
