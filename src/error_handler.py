@@ -1,10 +1,27 @@
 import logging
+import os
+import sys
 from pathlib import Path
 from logging.handlers import RotatingFileHandler
 
 PASTA_PROJETO = Path(__file__).resolve().parent.parent
-PASTA_LOGS = PASTA_PROJETO / 'logs'
-ARQUIVO_LOG = PASTA_LOGS / 'validador_sngpc.log'
+
+def obter_pasta_logs():
+    """Define a pasta de logs conforme o ambiente de execução."""
+
+    if getattr(sys, "frozen", False):
+        pasta_local = Path(
+            os.environ.get("LOCALAPPDATA")
+            or Path.home() / "AppData" / "Local"
+        )
+
+        return pasta_local / "ValidadorSNGPC" / "logs"
+
+    return PASTA_PROJETO / "logs"
+
+
+PASTA_LOGS = obter_pasta_logs()
+ARQUIVO_LOG = PASTA_LOGS / "validador_sngpc.log"
 NOME_LOGGER = 'validador_sngpc'
 TAMANHO_MAXIMO_LOG = 5 * 1024 * 1024
 TOTAL_BACKUPS_LOG = 3

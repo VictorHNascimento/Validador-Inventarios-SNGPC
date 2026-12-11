@@ -1,0 +1,125 @@
+VALIDADOR DE INVENTÁRIOS SNGPC
+Versão 1.0.0
+Desenvolvido por Victor Nascimento
+
+==================================================
+1. SOBRE A APLICAÇÃO
+==================================================
+
+O Validador de Inventários SNGPC é uma ferramenta desenvolvida para auxiliar na identificação de divergências entre o inventário do SNGPC e o inventário do sistema de gestão.
+
+A aplicação realiza a comparação pelo Registro MS, consolidando as quantidades dos medicamentos e gerando um relatório detalhado em Excel.
+
+==================================================
+2. REQUISITOS
+==================================================
+
+- Windows de 64 bits.
+- Permissão de leitura dos inventários.
+- Permissão de gravação na pasta de destino.
+- Aplicativo compatível com arquivos Excel para visualizar os relatórios.
+
+A aplicação foi empacotada com suas dependências Python e não foi projetada para exigir a instalação separada do Python.
+
+A validação em computadores sem Python instalado ainda está pendente.
+
+==================================================
+3. FORMATOS DISPONÍVEIS
+==================================================
+
+ONE DIRECTORY — RECOMENDADO
+
+1. Baixe o arquivo ZIP.
+2. Extraia todo o conteúdo para uma pasta.
+3. Abra a pasta ValidadorSNGPC.
+4. Execute o arquivo ValidadorSNGPC.exe.
+
+Não exclua ou mova separadamente a pasta _internal.
+
+ONE FILE
+
+1. Baixe o arquivo executável OneFile.exe.
+2. Salve-o em uma pasta de sua preferência.
+3. Execute o arquivo.
+
+A versão One File pode apresentar uma demora maior na inicialização devido à extração temporária de suas dependências.
+
+Aguarde a abertura da interface antes de tentar executar novamente.
+
+==================================================
+4. COMO UTILIZAR
+==================================================
+
+1. Abra o Validador de Inventários SNGPC.
+2. Selecione o inventário SNGPC em formato PDF.
+3. Selecione o inventário Sistema em formato XLSX.
+4. Defina o local de salvamento do relatório.
+5. Clique em Comparar inventários.
+6. Aguarde a conclusão do processamento.
+7. Consulte os indicadores apresentados.
+8. Abra o relatório gerado.
+
+==================================================
+5. RELATÓRIO DE DIVERGÊNCIAS
+==================================================
+
+O relatório possui três abas:
+
+Resumo:
+Apresenta os principais indicadores da comparação.
+
+Divergências:
+Apresenta os medicamentos com diferenças de estoque.
+
+Comparação completa:
+Apresenta todos os medicamentos identificados nos inventários.
+
+==================================================
+6. LIMITAÇÕES
+==================================================
+
+- Os arquivos devem possuir os layouts suportados.
+- A comparação é realizada pelo Registro MS.
+- Não é realizada comparação individual por lote ou validade.
+- As quantidades devem representar unidades equivalentes.
+- Nenhum dos inventários é considerado automaticamente correto.
+- A ferramenta não realiza alterações nos inventários originais.
+- A ferramenta não substitui a conferência do responsável pelo estoque.
+
+==================================================
+7. LOGS E TRATAMENTO DE ERROS
+==================================================
+
+Os registros técnicos da aplicação são armazenados em:
+
+%LOCALAPPDATA%\ValidadorSNGPC\logs\
+
+Em caso de erro, consulte a mensagem apresentada pela aplicação.
+
+Ao compartilhar logs para suporte técnico, verifique se existem informações confidenciais.
+
+==================================================
+8. SEGURANÇA E PRIVACIDADE
+==================================================
+
+O processamento dos inventários é realizado localmente.
+
+A comparação não depende de conexão com a internet.
+
+O executável não possui assinatura digital nesta versão. O Windows poderá apresentar avisos de segurança.
+
+Não desative as proteções do computador. Em caso de bloqueio, consulte o responsável pela segurança do ambiente.
+
+==================================================
+9. ATUALIZAÇÕES
+==================================================
+
+Para atualizar a aplicação, obtenha uma nova versão no repositório oficial do projeto.
+
+Feche a versão anterior antes de realizar a atualização.
+
+Preserve os relatórios gerados em uma pasta separada da aplicação.
+
+==================================================
+Validador de Inventários SNGPC — v1.0.0
+==================================================

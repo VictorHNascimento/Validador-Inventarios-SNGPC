@@ -1,0 +1,30 @@
+VALIDADOR DE INVENTÁRIOS SNGPC
+Versão 1.0.0
+
+AVISOS DE COMPONENTES DE TERCEIROS
+
+Esta aplicação utiliza bibliotecas e componentes de software desenvolvidos por terceiros.
+
+Os direitos autorais desses componentes pertencem aos seus respectivos autores e titulares.
+
+PRINCIPAIS DEPENDÊNCIAS
+
+- Python 3.14.7
+- Pandas 3.1.1
+- NumPy 2.5.5
+- PDFPlumber 0.11.11
+- PDFMiner.six 20260107
+- OpenPyXL 3.1.5
+- CustomTkinter 6.0.0
+- Pillow 13.0.0
+- Pypdfium2 5.15.2
+- Cryptography 50.0.2
+- PyInstaller 6.22.3
+
+TEXTOS DE LICENÇA
+
+Os textos de licença e avisos de direitos autorais coletados dos componentes utilizados estão organizados no diretório licenses/.
+
+Cada componente permanece sujeito às condições de sua respectiva licença.
+
+A licença do Validador de Inventários SNGPC não substitui nem modifica as licenças dos componentes de terceiros.
